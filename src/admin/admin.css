@@ -3,7 +3,7 @@ main{padding-block:2rem 5rem}
 .topo nav button{background:none;border:0;font-weight:550;padding:.6rem 0}
 .topo nav button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 main h1{font-size:clamp(1.7rem,1.3rem + 1.5vw,2.4rem)}
-#aviso{position:sticky;top:4.75rem;z-index:4;background:#cfeee4;padding:.85rem 1.1rem;border-radius:8px;margin-bottom:1.5rem;font-weight:600}
+#aviso{position:sticky;top:4.75rem;z-index:4;background:#cfdcd2;padding:.85rem 1.1rem;border-radius:8px;margin-bottom:1.5rem;font-weight:600}
 #aviso.erro{background:#ffd5cc}
 .entrar{max-width:30rem;padding-block:4rem;display:grid;gap:1.1rem;justify-items:start}
 .acoes{margin-top:0}
@@ -11,12 +11,12 @@ main h1{font-size:clamp(1.7rem,1.3rem + 1.5vw,2.4rem)}
 .botao:disabled{opacity:.55;cursor:wait}
 .botao-contorno{background:transparent}
 .botao-perigo{background:#b3261e;color:#fff}
-.link{background:none;border:0;padding:.4rem 0;text-decoration:underline;color:var(--azul-fundo);font-weight:600}
-.vazio{background:#dfe3fb;border-radius:14px;padding:2rem;display:grid;gap:.8rem;justify-items:start;margin-top:1.5rem}
+.link{background:none;border:0;padding:.4rem 0;text-decoration:underline;color:var(--acao-fundo);font-weight:600}
+.vazio{background:#d5d7d8;border-radius:14px;padding:2rem;display:grid;gap:.8rem;justify-items:start;margin-top:1.5rem}
 .vazio h2{font-size:1.35rem}
 .lista{list-style:none;padding:0;margin-top:1.5rem}
 .lista button{width:100%;display:grid;grid-template-columns:4.5rem 1fr auto;gap:1.1rem;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--linha);padding:.8rem .5rem}
-.lista button:hover{background:#e9ecf8}
+.lista button:hover{background:#dddfdf}
 .capa{width:4.5rem;aspect-ratio:1;border-radius:8px;overflow:hidden}
 .capa img,.capa svg{width:100%;height:100%;object-fit:cover}
 .nome{font-weight:650}
@@ -25,20 +25,20 @@ main h1{font-size:clamp(1.7rem,1.3rem + 1.5vw,2.4rem)}
 form#form,form#form-config{display:grid;gap:1.5rem;margin-top:1.5rem}
 form#form-config{max-width:40rem}
 .colunas{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;align-items:start}
-fieldset{border:0;margin:0;min-width:0;background:#fff;border-radius:14px;padding:1.5rem;display:grid;gap:1rem}
+fieldset{border:0;margin:0;min-width:0;background:#f4f5f5;border-radius:14px;padding:1.5rem;display:grid;gap:1rem}
 legend{float:left;width:100%;font-weight:700;font-size:1.25rem}
 label{display:grid;gap:.35rem;font-weight:600;font-size:1rem}
-input,textarea,select{font:inherit;font-weight:400;color:inherit;width:100%;min-height:2.9rem;padding:.55rem .75rem;border:1px solid #8b90b3;border-radius:8px;background:#fff}
-input::placeholder{color:#6b7094}
+input,textarea,select{font:inherit;font-weight:400;color:inherit;width:100%;min-height:2.9rem;padding:.55rem .75rem;border:1px solid #85898c;border-radius:8px;background:#fff}
+input::placeholder{color:#686c6f}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .quatro{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:end}
 .curto{max-width:14rem}
 .marcar{display:flex;align-items:center;gap:.6rem}
-.marcar input{width:1.3rem;min-height:1.3rem;accent-color:var(--azul)}
+.marcar input{width:1.3rem;min-height:1.3rem;accent-color:var(--acao)}
 .dica{font-size:.9375rem;color:var(--texto2)}
 .enviar{position:relative;cursor:pointer;justify-self:start}
 .enviar input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
-.enviar:focus-within{outline:3px solid #ff8a3d;outline-offset:3px}
+.enviar:focus-within{outline:3px solid #a05a24;outline-offset:3px}
 .fotos{display:grid;gap:.8rem}
 .foto{display:grid;grid-template-columns:5.5rem 1fr;gap:.8rem}
 .foto img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
@@ -47,7 +47,7 @@ input::placeholder{color:#6b7094}
 .previa{border-radius:14px;max-width:18rem}
 .barra{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
 dialog{border:0;border-radius:14px;padding:1.75rem;max-width:28rem;color:inherit}
-dialog::backdrop{background:rgb(20 24 58/.55)}
+dialog::backdrop{background:rgb(30 32 34/.6)}
 dialog h2{font-size:1.4rem}dialog p{margin:.7rem 0}dialog .acoes{margin-top:1.3rem;display:flex;gap:.7rem}
 @media(max-width:860px){.colunas{grid-template-columns:minmax(0,1fr)}.quatro{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.dupla{grid-template-columns:1fr}#aviso{top:.5rem}}
