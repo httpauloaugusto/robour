@@ -165,6 +165,8 @@ ${ZAP ? `<a class="zap" href="${esc(linkZap("Olá! Vim pelo site da Robour."))}"
 </html>`;
 }
 
+const IMPRESSORA = await readFile("src/assets/impressora.svg", "utf8");
+
 const FAQ = [
   ["Como compro uma peça da Robour?", "Escolha o produto e toque em “Comprar no Mercado Livre”. O pagamento, o frete e o prazo de entrega aparecem no anúncio oficial da nossa loja."],
   ["A Robour faz peças sob medida?", "Sim. Envie a medida, uma foto ou uma amostra da peça, a quantidade e onde ela será usada. Com isso avaliamos se a impressão 3D serve para o caso e passamos o orçamento."],
@@ -187,7 +189,7 @@ saida["index.html"] = pagina({
 <div class="abertura-texto"><h1>Peças funcionais sob medida em impressão 3D</h1>
 <p>A Robour produz a peça na medida que você precisa: para repor o que saiu de linha, fixar, adaptar ou organizar. Cada produto informa medidas, material e limite de uso.</p>
 <div class="acoes"><a class="botao botao-escuro" href="#produtos">Ver produtos</a><a class="botao botao-contorno" href="#sob-medida">Pedir peça sob medida</a></div></div>
-<div class="abertura-peca">${desenho({ nome: "suporte em L impresso em camadas", forma: "suporte", largura: 90, altura: 40, profundidade: 90 }, { animar: true, cores: ["#b3b7b9", "#e3e5e5", "#7d8285"], texto: "#ffffff" })}</div>
+<div class="abertura-peca">${IMPRESSORA}<button type="button" id="imp-pausa" aria-label="Pausar animação" hidden></button></div>
 </section>
 <section class="larg produtos" id="produtos" aria-labelledby="t-produtos">
 <div class="cabeca"><h2 id="t-produtos">Produtos</h2>
