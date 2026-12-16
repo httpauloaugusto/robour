@@ -23,8 +23,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topo nav a{text-decoration:none;font-weight:550;padding:.6rem 0}
 .topo nav a:hover{text-decoration:underline}
 
+main{container-type:inline-size}
 .abertura{background:var(--prata);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.abertura-texto{padding:3.25rem 2.5rem 3.5rem max(1.25rem,(100vw - 1180px)/2)}
+.abertura-texto{padding:3.25rem 2.5rem 3.5rem max(1.25rem,(100cqw - 1180px)/2)}
 .abertura h1{font-size:clamp(2rem,1.2rem + 2.6vw,3.25rem)}
 .abertura p{margin:1.1rem 0 1.6rem;max-width:34rem;font-size:1.125rem}
 .abertura-peca{background:#5a3a22 url(nogueira.webp) center/cover;display:grid;place-items:center;min-height:25rem}
