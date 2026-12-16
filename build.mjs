@@ -100,7 +100,7 @@ const insta = https(site.instagram);
 
 /* ---------- peças de página ---------- */
 const v = {};
-for (const a of ["site.css", "site.js"]) v[a] = createHash("sha1").update(await readFile(`src/assets/${a}`)).digest("hex").slice(0, 8);
+for (const a of ["site.css", "site.js", "logo.svg", "icone.svg"]) v[a] = createHash("sha1").update(await readFile(`src/assets/${a}`)).digest("hex").slice(0, 8);
 
 const medidas = (p) => (p.largura > 0 && p.altura > 0 && p.profundidade > 0 ? `${num(p.largura)} × ${num(p.altura)} × ${num(p.profundidade)} mm` : "");
 const preco = (p) => (p.preco ? `<p class="preco">${brl(p.preco)}</p>` : `<p class="preco preco-vazio">Consulte o preço</p>`);
@@ -123,7 +123,7 @@ ${[medidas(p), p.material].some(Boolean) ? `<dl class="resumo">${medidas(p) ? `<
 <div class="card-compra">${preco(p)}${comprar(p)}</div>
 </li>`;
 
-const org = { "@type": "Organization", "@id": URL_SITE + "#robour", name: cfg.marca, url: URL_SITE, description: "Peças funcionais em impressão 3D para empresas e móveis.", ...([loja, insta].some(Boolean) && { sameAs: [loja, insta].filter(Boolean) }) };
+const org = { "@type": "Organization", "@id": URL_SITE + "#robour", name: cfg.marca, url: URL_SITE, logo: URL_SITE + "assets/compartilhar.png", slogan: "Peças funcionais sob medida em impressão 3D", description: "Peças funcionais sob medida em impressão 3D.", ...([loja, insta].some(Boolean) && { sameAs: [loja, insta].filter(Boolean) }) };
 
 function pagina({ caminho, titulo, desc, corpo, dados = [], ogImg }) {
   const url = URL_SITE + caminho;
@@ -138,9 +138,9 @@ function pagina({ caminho, titulo, desc, corpo, dados = [], ogImg }) {
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${cfg.marca}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">
-${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">` : ""}
+<meta property="og:image" content="${esc(ogImg || URL_SITE + "assets/compartilhar.png")}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#c8cacb">
-<link rel="icon" href="${BASE}assets/icone.svg" type="image/svg+xml">
+<link rel="icon" href="${BASE}assets/icone.svg?v=${v["icone.svg"]}" type="image/svg+xml">
 <link rel="preload" href="${BASE}assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${BASE}assets/site.css?v=${v["site.css"]}">
 ${dados.length ? jsonld({ "@context": "https://schema.org", "@graph": dados }) : ""}
@@ -149,14 +149,14 @@ ${dados.length ? jsonld({ "@context": "https://schema.org", "@graph": dados }) :
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 ${DEMO ? `<p class="faixa-demo">Site em montagem. Os produtos, preços e medidas são exemplos e ainda não estão à venda.</p>` : ""}
 <header class="topo"><div class="larg">
-<a class="marca" href="${BASE}">${cfg.marca}</a>
-<nav aria-label="Principal"><a href="${BASE}#produtos">Produtos</a><a href="${BASE}#empresas">Empresas</a><a href="${BASE}materiais/">Materiais</a><a href="${BASE}#duvidas">Dúvidas</a></nav>
+<a class="marca" href="${BASE}"><img src="${BASE}assets/logo.svg?v=${v["logo.svg"]}" width="888" height="169" alt="Robour, página inicial"></a>
+<nav aria-label="Principal"><a href="${BASE}#produtos">Produtos</a><a href="${BASE}#sob-medida">Sob medida</a><a href="${BASE}materiais/">Materiais</a><a href="${BASE}#duvidas">Dúvidas</a></nav>
 </div></header>
 <main id="conteudo">
 ${corpo}
 </main>
 <footer class="rodape"><div class="larg">
-<div><p class="marca">${cfg.marca}</p><p>Peças funcionais em impressão 3D para empresas e móveis.</p></div>
+<div><p class="marca"><img src="${BASE}assets/logo.svg?v=${v["logo.svg"]}" width="888" height="169" alt="Robour" loading="lazy"></p><p>Peças funcionais sob medida em impressão 3D.</p></div>
 <ul>${loja ? `<li><a href="${esc(loja)}" target="_blank" rel="noopener">Loja no Mercado Livre</a></li>` : ""}${ZAP ? `<li><a href="${esc(linkZap("Olá! Vim pelo site da Robour."))}" target="_blank" rel="noopener">WhatsApp</a></li>` : ""}${insta ? `<li><a href="${esc(insta)}" target="_blank" rel="noopener">Instagram</a></li>` : ""}<li><a href="${BASE}materiais/">Guia de materiais</a></li></ul>
 </div></footer>
 ${ZAP ? `<a class="zap" href="${esc(linkZap("Olá! Vim pelo site da Robour."))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
@@ -173,20 +173,20 @@ const FAQ = [
 ];
 
 const zapEmpresa = ZAP
-  ? `<a class="botao botao-claro" href="${esc(linkZap("Olá! Quero um orçamento por quantidade.\nPeça:\nQuantidade:\nUso:"))}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>`
+  ? `<a class="botao botao-claro" href="${esc(linkZap("Olá! Quero o orçamento de uma peça sob medida.\nPeça:\nQuantidade:\nUso:"))}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>`
   : `<span class="botao botao-claro botao-espera">WhatsApp em breve</span>`;
 
 const saida = {};
 saida["index.html"] = pagina({
-  caminho: "", titulo: "Robour | Peças funcionais em impressão 3D para empresas e móveis",
-  desc: "Suportes, gabaritos, organizadores e peças para móveis em impressão 3D, com medidas, material e limites de uso informados. Compra pelo Mercado Livre.",
+  caminho: "", titulo: "Robour | Peças funcionais sob medida em impressão 3D",
+  desc: "Peças funcionais em impressão 3D, prontas ou sob medida: suportes, gabaritos, organizadores e reposição. Medidas, material e limites de uso informados.",
   dados: [org, { "@type": "WebSite", "@id": URL_SITE + "#site", name: cfg.marca, url: URL_SITE, inLanguage: "pt-BR", publisher: { "@id": org["@id"] } },
     ...(DEMO ? [] : [{ "@type": "ItemList", name: "Produtos da Robour", itemListElement: produtos.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${URL_SITE}produtos/${p.slug}/`, name: p.nome })) }]),
     { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
   corpo: `<section class="abertura">
-<div class="abertura-texto"><h1>Peças funcionais em impressão 3D para empresas e móveis</h1>
-<p>A Robour produz suportes, gabaritos, organizadores e peças para móveis e empresas. Cada produto informa medidas, material e limite de uso.</p>
-<a class="botao botao-escuro" href="#produtos">Ver produtos</a></div>
+<div class="abertura-texto"><h1>Peças funcionais sob medida em impressão 3D</h1>
+<p>A Robour produz a peça na medida que você precisa: para repor o que saiu de linha, fixar, adaptar ou organizar. Cada produto informa medidas, material e limite de uso.</p>
+<div class="acoes"><a class="botao botao-escuro" href="#produtos">Ver produtos</a><a class="botao botao-contorno" href="#sob-medida">Pedir peça sob medida</a></div></div>
 <div class="abertura-peca">${desenho({ nome: "suporte em L impresso em camadas", forma: "suporte", largura: 90, altura: 40, profundidade: 90 }, { animar: true, cores: ["#b3b7b9", "#e3e5e5", "#7d8285"], texto: "#ffffff" })}</div>
 </section>
 <section class="larg produtos" id="produtos" aria-labelledby="t-produtos">
@@ -194,9 +194,9 @@ saida["index.html"] = pagina({
 <div class="filtros" role="group" aria-label="Filtrar por categoria"><button type="button" data-filtro="" aria-pressed="true">Todos</button>${Object.entries(CATEGORIAS).filter(([k]) => produtos.some((p) => p.categoria === k)).map(([k, n]) => `<button type="button" data-filtro="${k}" aria-pressed="false">${n}</button>`).join("")}</div></div>
 <ul class="grade">${produtos.map(card).join("\n")}</ul>
 </section>
-<section class="empresas" id="empresas"><div class="larg">
-<div><h2>Precisa de quantidade ou de uma peça que não existe mais?</h2>
-<p>Produzimos lotes para lojas, marcenarias, oficinas e manutenção. Também refazemos peças a partir de medida, foto ou amostra.</p>${zapEmpresa}</div>
+<section class="empresas" id="sob-medida"><div class="larg">
+<div><h2>Precisa de uma peça sob medida?</h2>
+<p>Produzimos a partir de medida, foto ou amostra, em unidade ou em lote. Também refazemos peças que saíram de linha.</p>${zapEmpresa}</div>
 <div><h3>O que enviar para receber o orçamento</h3><ul><li>Foto ou desenho da peça, com as medidas principais</li><li>Quantidade</li><li>Onde será usada: peso, calor, sol ou umidade</li><li>Prazo desejado</li></ul></div>
 </div></section>
 <section class="larg duvidas" id="duvidas"><h2>Dúvidas frequentes</h2><div>${FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></section>`,
@@ -267,7 +267,7 @@ saida["robots.txt"] = `User-agent: *\nAllow: /\nDisallow: ${BASE}admin/\n${DEMO 
 if (!DEMO) {
   const urls = [["", ""], ["materiais/", ""], ...produtos.map((p) => [`produtos/${p.slug}/`, p.atualizado])];
   saida["sitemap.xml"] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([u, d]) => `<url><loc>${esc(URL_SITE + u)}</loc>${d ? `<lastmod>${d.slice(0, 10)}</lastmod>` : ""}</url>`).join("")}</urlset>`;
-  saida["llms.txt"] = `# Robour\n\n> Peças funcionais em impressão 3D para empresas e móveis. Venda pela loja oficial no Mercado Livre.\n\n## Produtos\n\n${produtos.map((p) => `- [${p.nome}](${URL_SITE}produtos/${p.slug}/): ${[p.beneficio, medidas(p), p.material, p.preco && brl(p.preco)].filter(Boolean).join("; ")}`).join("\n")}\n\n## Guias\n\n- [Qual material usar](${URL_SITE}materiais/)\n`;
+  saida["llms.txt"] = `# Robour\n\n> Peças funcionais sob medida em impressão 3D. Venda pela loja oficial no Mercado Livre.\n\n## Produtos\n\n${produtos.map((p) => `- [${p.nome}](${URL_SITE}produtos/${p.slug}/): ${[p.beneficio, medidas(p), p.material, p.preco && brl(p.preco)].filter(Boolean).join("; ")}`).join("\n")}\n\n## Guias\n\n- [Qual material usar](${URL_SITE}materiais/)\n`;
 }
 
 await rm("dist", { recursive: true, force: true });
