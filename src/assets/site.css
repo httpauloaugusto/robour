@@ -29,9 +29,13 @@ main{container-type:inline-size}
 .abertura-texto{padding:3.25rem 2.5rem 3.5rem max(1.25rem,(100cqw - 1180px)/2)}
 .abertura h1{font-size:clamp(2rem,1.2rem + 2.6vw,3.25rem)}
 .abertura p{margin:1.1rem 0 1.6rem;max-width:34rem;font-size:1.125rem}
-.abertura-peca{background:#5a3a22 url(nogueira.webp) center/cover;display:grid;place-items:center;min-height:25rem}
+.abertura-peca{position:relative;background:#6d4529;min-height:27rem;overflow:hidden}
 .abertura .acoes{margin-top:0}
-.abertura .desenho{width:100%;max-width:27rem}
+.impressora{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#imp-pausa{position:absolute;right:.6rem;top:.6rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgb(30 32 34/.8);padding:0}
+#imp-pausa::before{content:"";display:block;margin:auto;width:.8rem;height:.9rem;background:linear-gradient(90deg,#fff 35%,transparent 35% 65%,#fff 65%)}
+#imp-pausa[data-parado]::before{width:.85rem;height:1rem;translate:.12rem;background:#fff;clip-path:polygon(0 0,100% 50%,0 100%)}
+#imp-pausa:hover{background:#2b2e30}
 
 .botao{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.9rem;padding:.6rem 1.15rem;border-radius:8px;font-weight:650;text-decoration:none;line-height:1.2}
 .botao-comprar{background:var(--acao);color:#1f2123}
@@ -124,16 +128,9 @@ tbody th{font-weight:600}
 .topo nav{gap:1.2rem;font-size:1rem}
 .abertura{grid-template-columns:minmax(0,1fr)}
 .abertura-texto{padding:1.5rem 1.25rem 2rem}
-.abertura-peca{min-height:0}
-.abertura .desenho{max-width:17rem}
+.abertura-peca{min-height:0;aspect-ratio:800/560}
 .grade{grid-template-columns:minmax(0,1fr);gap:2.5rem}
 .acoes .botao{width:100%}
 html{scroll-padding-top:1rem}
-}
-@media(prefers-reduced-motion:no-preference){
-.camada{animation:camada .01s linear both;animation-delay:calc(var(--i)*95ms + .2s)}
-.abertura .cotas{animation:cotas .5s ease-out 1.7s both}
-@keyframes camada{from{visibility:hidden}to{visibility:visible}}
-@keyframes cotas{from{opacity:0}to{opacity:1}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
