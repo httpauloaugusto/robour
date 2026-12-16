@@ -107,7 +107,7 @@ const preco = (p) => (p.preco ? `<p class="preco">${brl(p.preco)}</p>` : `<p cla
 const comprar = (p, extra = "") => {
   if (p.disponibilidade === "esgotado") return `<span class="botao botao-inativo ${extra}">Esgotado</span>`;
   return p.ml
-    ? `<a class="botao botao-comprar ${extra}" href="${esc(p.ml)}" target="_blank" rel="noopener">Comprar<span class="so-leitor"> ${esc(p.nome)}</span> no Mercado Livre</a>`
+    ? `<a class="botao botao-comprar ${extra}" href="${esc(p.ml)}" target="_blank" rel="noopener"><span>Comprar<span class="so-leitor"> ${esc(p.nome)}</span> no Mercado Livre</span></a>`
     : `<span class="botao botao-inativo ${extra}">Venda em breve</span>`;
 };
 const imagem = (p, w, sizes, prioridade) =>
@@ -139,7 +139,7 @@ function pagina({ caminho, titulo, desc, corpo, dados = [], ogImg }) {
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="${cfg.marca}">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}">
 ${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">` : ""}
-<meta name="theme-color" content="#2b3fd6">
+<meta name="theme-color" content="#c8cacb">
 <link rel="icon" href="${BASE}assets/icone.svg" type="image/svg+xml">
 <link rel="preload" href="${BASE}assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${BASE}assets/site.css?v=${v["site.css"]}">
@@ -183,12 +183,12 @@ saida["index.html"] = pagina({
   dados: [org, { "@type": "WebSite", "@id": URL_SITE + "#site", name: cfg.marca, url: URL_SITE, inLanguage: "pt-BR", publisher: { "@id": org["@id"] } },
     ...(DEMO ? [] : [{ "@type": "ItemList", name: "Produtos da Robour", itemListElement: produtos.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${URL_SITE}produtos/${p.slug}/`, name: p.nome })) }]),
     { "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
-  corpo: `<section class="abertura"><div class="larg">
-<div><h1>Peças funcionais em impressão 3D para empresas e móveis</h1>
+  corpo: `<section class="abertura">
+<div class="abertura-texto"><h1>Peças funcionais em impressão 3D para empresas e móveis</h1>
 <p>A Robour produz suportes, gabaritos, organizadores e peças para móveis e empresas. Cada produto informa medidas, material e limite de uso.</p>
-<a class="botao botao-claro" href="#produtos">Ver produtos</a></div>
-${desenho({ nome: "suporte em L impresso em camadas", forma: "suporte", largura: 90, altura: 40, profundidade: 90 }, { animar: true, cores: ["#ff8a3d", "#ffc59b", "#b94d08"], texto: "#ffffff" })}
-</div></section>
+<a class="botao botao-escuro" href="#produtos">Ver produtos</a></div>
+<div class="abertura-peca">${desenho({ nome: "suporte em L impresso em camadas", forma: "suporte", largura: 90, altura: 40, profundidade: 90 }, { animar: true, cores: ["#b3b7b9", "#e3e5e5", "#7d8285"], texto: "#ffffff" })}</div>
+</section>
 <section class="larg produtos" id="produtos" aria-labelledby="t-produtos">
 <div class="cabeca"><h2 id="t-produtos">Produtos</h2>
 <div class="filtros" role="group" aria-label="Filtrar por categoria"><button type="button" data-filtro="" aria-pressed="true">Todos</button>${Object.entries(CATEGORIAS).filter(([k]) => produtos.some((p) => p.categoria === k)).map(([k, n]) => `<button type="button" data-filtro="${k}" aria-pressed="false">${n}</button>`).join("")}</div></div>
