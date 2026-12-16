@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Painel | Robour</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="topo"><div class="larg"><span class="marca">Robour</span><nav id="menu" hidden aria-label="Painel">
+<button type="button" data-tela="produtos" aria-pressed="true">Produtos</button>
+<button type="button" data-tela="config" aria-pressed="false">Configurações</button>
+<button type="button" id="sair">Sair</button></nav></div></header>
+
+<main class="larg">
+<p id="aviso" role="status" aria-live="polite" hidden></p>
+
+<section id="entrar" class="entrar" hidden>
+<h1>Painel da Robour</h1>
+<p id="entrar-msg">Entre com a conta Google autorizada.</p>
+<button type="button" class="botao botao-comprar" id="btn-entrar">Entrar com Google</button>
+</section>
+<p id="carregando">Carregando o painel…</p>
+
+<section id="tela-produtos" hidden>
+<div class="cabeca"><h1>Produtos</h1><div class="acoes"><a class="botao botao-contorno" id="atualizar" target="_blank" rel="noopener">Atualizar o site agora</a><button type="button" class="botao botao-comprar" id="novo">Novo produto</button></div></div>
+<p class="nota">O site se atualiza sozinho cerca de duas vezes por hora. Para não esperar, use “Atualizar o site agora” e clique em “Run workflow” no GitHub.</p>
+<div id="vazio" class="vazio" hidden><h2>Nenhum produto cadastrado</h2><p>O site está mostrando os produtos de exemplo. Você pode trazê-los para cá e editar, ou começar do zero.</p><button type="button" class="botao botao-contorno" id="importar">Trazer os exemplos</button></div>
+<ul id="lista" class="lista"></ul>
+</section>
+
+<section id="tela-editar" hidden>
+<button type="button" class="link" id="voltar">Voltar para produtos</button>
+<h1 id="titulo-editar">Novo produto</h1>
+<form id="form" novalidate>
+<div class="colunas">
+<fieldset><legend>Para vender</legend>
+<label>Nome<input name="nome" required maxlength="90"></label>
+<label>Benefício em uma linha<input name="beneficio" maxlength="140" placeholder="O que a peça resolve"></label>
+<label>Descrição<textarea name="descricao" rows="5"></textarea></label>
+<div class="dupla"><label>Preço (R$)<input name="preco" inputmode="decimal" placeholder="39,90"></label>
+<label>Disponibilidade<select name="disponibilidade"><option value="disponivel">Pronta para comprar</option><option value="sob-encomenda">Sob encomenda</option><option value="esgotado">Esgotado</option></select></label></div>
+<label>Link do anúncio no Mercado Livre<input name="linkML" type="url" placeholder="https://produto.mercadolivre.com.br/..."></label>
+<label>Categoria<select name="categoria"><option value="empresas">Para empresas</option><option value="moveis">Para móveis</option><option value="organizacao">Organização</option></select></label>
+</fieldset>
+<fieldset><legend>Fotos e vídeo</legend>
+<div id="fotos" class="fotos"></div>
+<label class="botao botao-contorno enviar">Adicionar fotos<input type="file" id="arq-fotos" accept="image/*" multiple></label>
+<p class="dica">De 3 a 5 fotos quadradas: produto, medidas, escala e em uso. A primeira é a capa.</p>
+<div id="video"></div>
+<label class="botao botao-contorno enviar">Adicionar vídeo<input type="file" id="arq-video" accept="video/*,image/gif"></label>
+<p class="dica">De 5 a 8 segundos. Aparece só na página do produto.</p>
+<label>Desenho enquanto não há foto<select name="forma"></select></label>
+<div id="previa" class="previa"></div>
+</fieldset>
+</div>
+<fieldset><legend>Ficha técnica</legend>
+<p class="dica">São os dados que compradores e IAs usam para comparar peças. O que ficar vazio não aparece no site.</p>
+<div class="quatro">
+<label>Largura (mm)<input name="largura" inputmode="decimal"></label><label>Altura (mm)<input name="altura" inputmode="decimal"></label><label>Profundidade (mm)<input name="profundidade" inputmode="decimal"></label><label>Peso (g)<input name="peso" inputmode="decimal"></label>
+<label>Carga máxima (kg)<input name="carga" inputmode="decimal"></label><label>Material<input name="material" list="materiais"></label><label>Cores<input name="cores"></label><label>Prazo de produção<input name="prazo"></label></div>
+<datalist id="materiais"><option>PLA</option><option>PETG</option><option>ABS</option><option>TPU</option></datalist>
+<div class="dupla"><label>Indicado para<input name="uso"></label><label>Limites de uso<input name="limites"></label></div>
+</fieldset>
+<fieldset><legend>Publicação</legend>
+<label class="marcar"><input type="checkbox" name="publicado"> Mostrar no site</label>
+<label class="marcar"><input type="checkbox" name="exemplo"> É só um exemplo</label>
+<p class="dica">Quando o primeiro produto real for publicado, os exemplos somem do site e ele é liberado para o Google e as IAs.</p>
+<label class="curto">Posição na lista<input name="ordem" inputmode="numeric" placeholder="1 aparece primeiro"></label>
+</fieldset>
+<div class="barra"><button class="botao botao-comprar" id="salvar">Salvar produto</button><button type="button" class="botao botao-perigo" id="excluir">Excluir produto</button></div>
+</form>
+</section>
+
+<section id="tela-config" hidden>
+<h1>Configurações</h1>
+<form id="form-config">
+<fieldset><legend>Contato e loja</legend>
+<label>WhatsApp com DDD<input name="whatsapp" inputmode="tel" placeholder="16 99999-9999"></label>
+<p class="dica">Enquanto estiver vazio, o site mostra “WhatsApp em breve”.</p>
+<label>Link da loja no Mercado Livre<input name="linkLoja" type="url"></label>
+<label>Link do Instagram<input name="instagram" type="url"></label></fieldset>
+<fieldset><legend>Envio de fotos (Cloudinary)</legend>
+<label>Nome da nuvem<input name="nuvem"></label><label>Preset de envio<input name="preset"></label>
+<p class="dica">Só quem entra no painel vê estes dados.</p></fieldset>
+<div class="barra"><button class="botao botao-comprar">Salvar configurações</button></div>
+</form>
+</section>
+</main>
+
+<dialog id="confirma"><h2>Excluir este produto?</h2><p id="confirma-nome"></p><p>Não dá para desfazer. Para só tirar do site, desmarque “Mostrar no site”.</p>
+<form method="dialog" class="acoes"><button class="botao botao-contorno" value="nao">Manter</button><button class="botao botao-perigo" value="sim">Excluir produto</button></form></dialog>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
