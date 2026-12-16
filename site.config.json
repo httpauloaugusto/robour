@@ -1,0 +1,13 @@
+{
+  "marca": "Robour",
+  "url": "https://httpauloaugusto.github.io/robour/",
+  "repositorio": "https://github.com/httpauloaugusto/robour",
+  "firebase": {
+    "apiKey": "AIzaSyAMmI6U-VqrxY0yw9M7024AneLzBurUWcE",
+    "authDomain": "robour-3d.firebaseapp.com",
+    "projectId": "robour-3d",
+    "storageBucket": "robour-3d.firebasestorage.app",
+    "messagingSenderId": "120730946913",
+    "appId": "1:120730946913:web:0e47242a19791dfb9b0920"
+  }
+}
