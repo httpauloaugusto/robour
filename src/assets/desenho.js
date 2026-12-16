@@ -17,9 +17,9 @@ const FORMAS = {
 };
 export const NOMES_FORMAS = { caixa: "Caixa", suporte: "Suporte em L", anel: "Anel", pe: "Pé", placa: "Placa com furos", trilho: "Trilho", gancho: "Gancho" };
 export const CORES = {
-  empresas: ["#2b3fd6", "#7f8df2", "#1b2aa0", "#dfe3fb"],
-  moveis: ["#f0701a", "#ffb27a", "#b94d08", "#fde6d6"],
-  organizacao: ["#0d8f78", "#6fd0bd", "#076353", "#d5efe9"],
+  empresas: ["#54585b", "#8d9295", "#2f3234", "#d3d5d6"],
+  moveis: ["#b27c47", "#dbb07c", "#7b4f27", "#d3d5d6"],
+  organizacao: ["#7a4a2b", "#ab7a54", "#4b2a15", "#d3d5d6"],
 };
 
 const C30 = Math.cos(Math.PI / 6);
@@ -27,7 +27,7 @@ const iso = (x, y, z) => [(x - y) * C30, (x + y) * 0.5 - z];
 const f = (n) => Math.round(n * 10) / 10;
 const mm = (n) => String(n).replace(".", ",") + " mm";
 
-export function desenho(p, { animar = false, cores, texto = "#14183a" } = {}) {
+export function desenho(p, { animar = false, cores, texto = "#242628" } = {}) {
   const forma = FORMAS[p.forma] || FORMAS.caixa;
   const [lado, topo, linha] = cores || CORES[p.categoria] || CORES.empresas;
   const temMedida = p.largura > 0 && p.altura > 0 && p.profundidade > 0;
