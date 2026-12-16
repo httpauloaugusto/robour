@@ -1,5 +1,5 @@
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{--acao:#6f3f20;--acao-fundo:#512b13;--tinta:#242628;--texto2:#505457;--papel:#e7e8e8;--prata:#c8cacb;--linha:#bcbfc0;--branco:#fff}
+:root{--acao:#f1752e;--acao-fundo:#2b2e30;--tinta:#242628;--texto2:#505457;--papel:#e7e8e8;--prata:#c8cacb;--linha:#bcbfc0;--branco:#fff}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
 body{margin:0;font:400 1.0625rem/1.55 Archivo,Arial,sans-serif;color:var(--tinta);background:var(--papel)}
@@ -19,6 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .topo{background:var(--prata);color:var(--tinta);position:sticky;top:0;z-index:5}
 .topo .larg{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4rem}
 .marca{font-stretch:125%;font-weight:760;font-size:1.5rem;letter-spacing:-.03em;text-decoration:none}
+.marca img{height:2rem;width:auto}
 .topo nav{display:flex;gap:1.75rem}
 .topo nav a{text-decoration:none;font-weight:550;padding:.6rem 0}
 .topo nav a:hover{text-decoration:underline}
@@ -29,16 +30,17 @@ main{container-type:inline-size}
 .abertura h1{font-size:clamp(2rem,1.2rem + 2.6vw,3.25rem)}
 .abertura p{margin:1.1rem 0 1.6rem;max-width:34rem;font-size:1.125rem}
 .abertura-peca{background:#5a3a22 url(nogueira.webp) center/cover;display:grid;place-items:center;min-height:25rem}
+.abertura .acoes{margin-top:0}
 .abertura .desenho{width:100%;max-width:27rem}
 
 .botao{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:2.9rem;padding:.6rem 1.15rem;border-radius:8px;font-weight:650;text-decoration:none;line-height:1.2}
-.botao-comprar{background:var(--acao);color:#fff}
-.botao-comprar:hover{background:var(--acao-fundo)}
+.botao-comprar{background:var(--acao);color:#1f2123}
+.botao-comprar:hover{background:#ff8c4b}
 .botao-escuro{background:var(--tinta);color:#fff}
 .botao-escuro:hover{background:#3d4144}
 .botao-claro{background:var(--prata);color:var(--tinta)}
 .botao-claro:hover{background:#fff}
-.botao-contorno{box-shadow:inset 0 0 0 2px var(--acao);color:var(--acao-fundo)}
+.botao-contorno{box-shadow:inset 0 0 0 2px var(--tinta);color:var(--acao-fundo)}
 .botao-contorno:hover{background:#d5d7d8}
 .botao-inativo{background:transparent;color:var(--texto2);box-shadow:inset 0 0 0 1px #a3a7a9}
 .botao-espera{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #8b9093}
