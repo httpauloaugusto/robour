@@ -15,6 +15,12 @@ let produtos = [], atual = null, fotos = [], video = "", envio = {}, mudou = fal
 
 const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
 const ehML = (u) => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)(mercadolivre\.com(\.br)?|mercadolibre\.com|meli\.la)$/.test(x.hostname); } catch { return false; } };
+// Transforma "@nome" ou o link do perfil em um endereço único. Retorna null se não for válido.
+const rede = (s, dominio) => {
+  if (!s) return "";
+  const m = s.match(/^@?([\w.]{2,30})$/) || s.match(new RegExp(`^(?:https?://)?(?:[a-z]+\\.)?${dominio.replace(".", "\\.")}/@?([\\w.]{2,30})(?:[/?#].*)?$`, "i"));
+  return m && m[1].toLowerCase() !== dominio ? `https://www.${dominio}/${dominio === "tiktok.com" ? "@" : ""}${m[1]}${dominio === "tiktok.com" ? "" : "/"}` : null;
+};
 // Aceita 1.234,56 e 1234.56. Retorna null se vazio e NaN se inválido.
 const numero = (s) => { s = String(s).trim().replace(/^R\$\s*/, ""); if (!s) return null; if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); return /^\d+(\.\d+)?$/.test(s) ? Number(s) : NaN; };
 const slugar = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
@@ -178,7 +184,9 @@ addEventListener("beforeunload", (e) => mudou && e.preventDefault());
 /* ---------- configurações ---------- */
 async function carregarConfig() {
   const s = await getDoc(doc(db, "config", "site"));
-  for (const [k, v] of Object.entries({ ...(s.exists() ? s.data() : {}), ...envio })) if (formConfig.elements[k]) formConfig.elements[k].value = v;
+  const d = s.exists() ? s.data() : {};
+  for (const r of ["instagram", "tiktok"]) d[r] ||= cfg.redes?.[r] || "";
+  for (const [k, v] of Object.entries({ ...d, ...envio })) if (formConfig.elements[k]) formConfig.elements[k].value = v;
 }
 formConfig.onsubmit = tentar(async (ev) => {
   ev.preventDefault();
@@ -186,7 +194,11 @@ formConfig.onsubmit = tentar(async (ev) => {
   const zap = v("whatsapp").replace(/\D/g, "");
   if (zap && (zap.length < 10 || zap.length > 13)) return avisar("Confira o WhatsApp: use DDD e número, como 16 99999-9999.", true);
   if (v("linkLoja") && !ehML(v("linkLoja"))) return avisar("O link da loja precisa ser do Mercado Livre e começar com https://", true);
-  await setDoc(doc(db, "config", "site"), { whatsapp: v("whatsapp"), linkLoja: v("linkLoja"), instagram: v("instagram") });
+  const instagram = rede(v("instagram"), "instagram.com"), tiktok = rede(v("tiktok"), "tiktok.com");
+  if (instagram === null) return avisar("Confira o Instagram: use o @ ou o link do perfil.", true);
+  if (tiktok === null) return avisar("Confira o TikTok: use o @ ou o link do perfil.", true);
+  await setDoc(doc(db, "config", "site"), { whatsapp: v("whatsapp"), linkLoja: v("linkLoja"), instagram, tiktok });
+  formConfig.elements.instagram.value = instagram; formConfig.elements.tiktok.value = tiktok;
   envio = { nuvem: v("nuvem"), preset: v("preset") };
   await setDoc(doc(db, "privado", "envio"), envio);
   avisar("Configurações salvas.");
