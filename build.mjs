@@ -96,7 +96,11 @@ const zap = String(site.whatsapp || "").replace(/\D/g, "");
 const ZAP = zap.length >= 10 ? (zap.length <= 11 ? "55" + zap : zap) : "";
 const linkZap = (msg) => `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
 const loja = linkML(site.linkLoja);
-const insta = https(site.instagram);
+// O painel tem prioridade; sem valor lá, vale o site.config.json.
+const insta = https(site.instagram || cfg.redes?.instagram);
+const tiktok = https(site.tiktok || cfg.redes?.tiktok);
+const perfil = insta && /(^|\.)instagram\.com$/.test(new URL(insta).hostname) ? new URL(insta).pathname.split("/")[1] : "";
+const direct = perfil ? `https://ig.me/m/${encodeURIComponent(perfil)}` : "";
 
 /* ---------- peças de página ---------- */
 const v = {};
@@ -123,7 +127,7 @@ ${[medidas(p), p.material].some(Boolean) ? `<dl class="resumo">${medidas(p) ? `<
 <div class="card-compra">${preco(p)}${comprar(p)}</div>
 </li>`;
 
-const org = { "@type": "Organization", "@id": URL_SITE + "#robour", name: cfg.marca, url: URL_SITE, logo: URL_SITE + "assets/compartilhar.png", slogan: "Peças funcionais sob medida em impressão 3D", description: "Peças funcionais sob medida em impressão 3D.", ...([loja, insta].some(Boolean) && { sameAs: [loja, insta].filter(Boolean) }) };
+const org = { "@type": "Organization", "@id": URL_SITE + "#robour", name: cfg.marca, url: URL_SITE, logo: URL_SITE + "assets/compartilhar.png", slogan: "Peças funcionais sob medida em impressão 3D", description: "Peças funcionais sob medida em impressão 3D.", ...([loja, insta, tiktok].some(Boolean) && { sameAs: [loja, insta, tiktok].filter(Boolean) }) };
 
 function pagina({ caminho, titulo, desc, corpo, dados = [], ogImg }) {
   const url = URL_SITE + caminho;
@@ -157,7 +161,7 @@ ${corpo}
 </main>
 <footer class="rodape"><div class="larg">
 <div><p class="marca"><img src="${BASE}assets/logo.svg?v=${v["logo.svg"]}" width="888" height="169" alt="Robour" loading="lazy"></p><p>Peças funcionais sob medida em impressão 3D.</p></div>
-<ul>${loja ? `<li><a href="${esc(loja)}" target="_blank" rel="noopener">Loja no Mercado Livre</a></li>` : ""}${ZAP ? `<li><a href="${esc(linkZap("Olá! Vim pelo site da Robour."))}" target="_blank" rel="noopener">WhatsApp</a></li>` : ""}${insta ? `<li><a href="${esc(insta)}" target="_blank" rel="noopener">Instagram</a></li>` : ""}<li><a href="${BASE}materiais/">Guia de materiais</a></li></ul>
+<ul>${loja ? `<li><a href="${esc(loja)}" target="_blank" rel="noopener">Loja no Mercado Livre</a></li>` : ""}${ZAP ? `<li><a href="${esc(linkZap("Olá! Vim pelo site da Robour."))}" target="_blank" rel="noopener">WhatsApp</a></li>` : ""}${insta ? `<li><a href="${esc(insta)}" target="_blank" rel="noopener">Instagram</a></li>` : ""}${tiktok ? `<li><a href="${esc(tiktok)}" target="_blank" rel="noopener">TikTok</a></li>` : ""}<li><a href="${BASE}materiais/">Guia de materiais</a></li></ul>
 </div></footer>
 ${ZAP ? `<a class="zap" href="${esc(linkZap("Olá! Vim pelo site da Robour."))}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
 <script src="${BASE}assets/site.js?v=${v["site.js"]}" defer></script>
@@ -176,7 +180,7 @@ const FAQ = [
 
 const zapEmpresa = ZAP
   ? `<a class="botao botao-claro" href="${esc(linkZap("Olá! Quero o orçamento de uma peça sob medida.\nPeça:\nQuantidade:\nUso:"))}" target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>`
-  : `<span class="botao botao-claro botao-espera">WhatsApp em breve</span>`;
+  : `<div class="acoes">${direct ? `<a class="botao botao-claro" href="${esc(direct)}" target="_blank" rel="noopener">Pedir orçamento no Instagram</a>` : ""}<span class="botao botao-espera">WhatsApp em breve</span></div>`;
 
 const saida = {};
 saida["index.html"] = pagina({
@@ -232,7 +236,7 @@ ${p.video ? `<video src="${esc(midia(p.video, "f_auto:video,q_auto,w_900"))}" mu
 <div class="info"><h1>${esc(p.nome)}</h1>
 ${resumo ? `<p class="resposta">${esc(resumo)}</p>` : ""}
 ${preco(p)}<p class="disp">${DISP[p.disponibilidade][0]}</p>
-<div class="acoes">${comprar(p, "grande")}${ZAP ? `<a class="botao botao-contorno grande" href="${esc(linkZap(`Olá! Quero um orçamento por quantidade.\nProduto: ${p.nome}\nQuantidade: `))}" target="_blank" rel="noopener">Orçamento por quantidade</a>` : ""}</div>
+<div class="acoes">${comprar(p, "grande")}${ZAP ? `<a class="botao botao-contorno grande" href="${esc(linkZap(`Olá! Quero um orçamento por quantidade.\nProduto: ${p.nome}\nQuantidade: `))}" target="_blank" rel="noopener">Orçamento por quantidade</a>` : direct && !DEMO ? `<a class="botao botao-contorno grande" href="${esc(direct)}" target="_blank" rel="noopener">Orçamento pelo Instagram</a>` : ""}</div>
 ${p.ml ? `<p class="nota">O preço final, o frete e o prazo são os do anúncio no Mercado Livre.</p>` : ""}
 ${linhas.length ? `<h2>Ficha técnica</h2><table><tbody>${linhas.map(([k, x]) => `<tr><th scope="row">${k}</th><td>${esc(x)}</td></tr>`).join("")}</tbody></table>` : ""}
 ${p.descricao ? `<h2>Sobre a peça</h2>${String(p.descricao).split(/\n+/).map((t) => `<p>${esc(t)}</p>`).join("")}` : ""}
@@ -275,7 +279,7 @@ if (!DEMO) {
 await rm("dist", { recursive: true, force: true });
 await cp("src/assets", "dist/assets", { recursive: true });
 await cp("src/admin", "dist/admin", { recursive: true });
-await writeFile("dist/admin/config.js", `export default ${JSON.stringify({ firebase: cfg.firebase, repositorio: cfg.repositorio, site: URL_SITE })};\n`);
+await writeFile("dist/admin/config.js", `export default ${JSON.stringify({ firebase: cfg.firebase, redes: cfg.redes, repositorio: cfg.repositorio, site: URL_SITE })};\n`);
 await cp("data/exemplos.json", "dist/admin/exemplos.json");
 await writeFile("dist/.nojekyll", "");
 for (const [arq, html] of Object.entries(saida)) {

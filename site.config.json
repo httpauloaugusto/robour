@@ -2,6 +2,10 @@
   "marca": "Robour",
   "url": "https://httpauloaugusto.github.io/robour/",
   "repositorio": "https://github.com/httpauloaugusto/robour",
+  "redes": {
+    "instagram": "https://www.instagram.com/robour3d/",
+    "tiktok": "https://www.tiktok.com/@robour3d"
+  },
   "firebase": {
     "apiKey": "AIzaSyAMmI6U-VqrxY0yw9M7024AneLzBurUWcE",
     "authDomain": "robour-3d.firebaseapp.com",
